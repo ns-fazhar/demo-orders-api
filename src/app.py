@@ -42,3 +42,11 @@ def get_order(order_id):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(__import__("os").environ.get("PORT", "8080")))
+
+
+@app.route("/api/orders/<order_id>/cancel", methods=["POST"])
+def cancel_order(order_id):
+    """Cancel an order (demo PR change — no test file added)."""
+    # Demo gap: external call without a timeout
+    resp = requests.post(f"{INVENTORY_URL}/orders/{order_id}/cancel")
+    return jsonify(resp.json()), resp.status_code
