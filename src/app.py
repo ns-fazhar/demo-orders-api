@@ -40,5 +40,12 @@ def get_order(order_id):
     return jsonify(resp.json()), resp.status_code
 
 
+@app.route("/api/orders/<order_id>/refund", methods=["POST"])
+def refund_order(order_id):
+    """Refund an order — releases the reserved stock in the inventory service."""
+    resp = requests.post(f"{INVENTORY_URL}/orders/{order_id}/refund")
+    return jsonify({"order_id": order_id, "refunded": resp.json()}), resp.status_code
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(__import__("os").environ.get("PORT", "8080")))
