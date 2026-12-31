@@ -40,5 +40,12 @@ def get_order(order_id):
     return jsonify(resp.json()), resp.status_code
 
 
+@app.route("/api/orders/<order_id>/ship", methods=["POST"])
+def ship_order(order_id):
+    """Ship an order — notifies the inventory service to mark it shipped."""
+    resp = requests.post(f"{INVENTORY_URL}/orders/{order_id}/ship")
+    return jsonify({"order_id": order_id, "shipped": resp.json()}), resp.status_code
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(__import__("os").environ.get("PORT", "8080")))
